@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "素因子 p 取自然数，满足 p 为素数且 p 整除 n。下界 13 包含等号。",
+      "id": "roughness",
+      "lean_fragment": "∀ p : ℕ, p.Prime → p ∣ n → 13 ≤ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n 的 24 次方模 2310 的余数属于 {1, 421, 631, 841}",
+      "id": "residues",
+      "lean_fragment": "n ^ 24 % 2310 = 1 ∨\n    n ^ 24 % 2310 = 421 ∨\n      n ^ 24 % 2310 = 631 ∨\n        n ^ 24 % 2310 = 841",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n 的每个素因子都至少为 13，当且仅当 n 的 24 次方模 2310 的余数属于 {1, 421, 631, 841}。",
+      "id": "quantified-equivalence",
+      "lean_fragment": "∀ n : ℕ, 0 < n → (isRough13 n ↔ inResidueSet n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "提交的 Lean 证明应证成整个全称命题的否定。",
+      "id": "negation",
+      "lean_fragment": "def wishpool_target_prop : Prop := ¬ detlefsFourResidueClaim",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n = 1 时素因子条件空真，余数为 1。",
+      "id": "boundaries",
+      "lean_fragment": "∀ n : ℕ, 0 < n → (isRough13 n ↔ inResidueSet n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n 是正自然数。",
+      "id": "positive-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在正整数 n，使下列等价关系不成立？",
+      "id": "witness-question",
+      "lean_fragment": "def wishpool_target_prop : Prop := ¬ detlefsFourResidueClaim",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "lean4human-maintainer-reclassification-13bea4ab-f821-4fa0-83ad-3b07ad9b2b02",
+  "reading": {
+    "en": {
+      "contribution": "A checked affirmative answer replays the frozen refutation and exercises the positive proof submission path.",
+      "credit": "Gary Detlefs posed the conjecture. Eiver Rodríguez and the frozen Trureturing result document the counterexample. The replay carries no research credit.",
+      "motivation": "Replay the known counterexample at 17 using the question posed by this exercise.",
+      "statement": "The following equivalence fails for some positive integer n: every prime divisor of n is at least 13 if and only if n to the 24th power modulo 2310 belongs to {1, 421, 631, 841}. Both sides hold at n = 1.",
+      "title": "Is the Detlefs characterization false?"
+    },
+    "zh": {
+      "contribution": "用已有反例核验该否定命题的正向证明。",
+      "credit": "Gary Detlefs 提出猜想。Eiver Rodríguez 与 Trureturing 的冻结结果记录了反例。这项历史重演无研究贡献积分。",
+      "motivation": "用已知反例 17 复验本题的证明提交流程。",
+      "statement": "命题断言存在反例：并非对所有正整数 n，n 的每个素因子都至少为 13 当且仅当 n 的 24 次方模 2310 的余数属于 {1, 421, 631, 841}。当 n = 1 时等价两侧均为真。",
+      "title": "Detlefs 四余数刻画是否不成立？"
+    }
+  },
+  "repository": "lean4human/L4H-20261202-190604-F2F4-DetlefsFourResidueCharacterizationHasACounterexample",
+  "review_scope": {
+    "boundary_cases": "The guard 0 < n excludes zero. At n = 1 the prime-divisor condition is vacuous and the remainder is 1. The inclusive lower bound allows p = 13.",
+    "correspondence": {
+      "conclusion": "The complete universally quantified equivalence is negated.",
+      "correspondence": "The README defines the original universal biconditional, gives its domain and residue set, and asks whether the whole proposition is false. The Lean target negates the entire original proposition.",
+      "definitions": "isRough13 requires that every natural prime divisor be at least 13. inResidueSet uses the natural remainder after division by 2310 and an explicit disjunction over the four listed values.",
+      "hypotheses": "The only outer hypothesis is 0 < n. Primality and divisibility condition the inner prime-divisor test.",
+      "reviewer": "lean4human-sshx-f5afa4bf-3c18-4832-bbf5-6f791196e296",
+      "scope": "The original statement asks for a counterexample and the frozen source supplies the known witness 17. The target replays that stated result. A successful proof verifies the fixed claim for this repository and carries the original attribution.",
+      "source_statement": "Is there a positive integer n for which this equivalence fails? Every prime divisor of n is at least 13 if and only if n to the 24th power modulo 2310 belongs to {1, 421, 631, 841}."
+    },
+    "dependencies": "Mathlib.Data.Nat.Prime.Basic from the pinned Mathlib profile supplies natural primality and natural arithmetic. The proposition has no Trureturing imports. The known disproof is credited as prior evidence.",
+    "domains": "First quantify over each natural n with 0 < n. The roughness test then quantifies over every natural p and imposes the lower bound 13 on p only when p is prime and divides n.",
+    "nonvacuity": "The outer positivity assumption holds at n = 1 and n = 13. The prime-divisor test applies, for example, to p = 13 at n = 13. Neither premise contains a residue condition.",
+    "preparer": "lean4human-maintainer-reclassification-13bea4ab-f821-4fa0-83ad-3b07ad9b2b02",
+    "reviewer": "lean4human-sshx-f5afa4bf-3c18-4832-bbf5-6f791196e296",
+    "source_sha256": "35ff14bdb2abe1ca2f72462a384b8074f521e2c04bfd96ebee7877d988ebdd14",
+    "target_digest": "4cc7b2cf9a93c4fcbf9809fe29c2ae9c3fe0a2612b03d71bddb8dfe723c635e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gary Detlefs",
+      "Eiver Rodríguez"
+    ],
+    "locator": "Original statement, Source or original work, and Definitions and assumptions.",
+    "path": "README.md",
+    "prior_credit": "Gary Detlefs proposed the four-residue characterization at https://oeis.org/A008365/internal on December 30, 2011. Eiver Rodríguez recorded the n = 17 counterexample in the entry on September 15, 2026. Trureturing previously froze `theorem result : ¬ claim` as D5/S0/Certificates/DetlefsRoughResidueCharacterizationRefutation.result at 8a24ea4e79de962725aab9d9b49cc605fcc211d8. This historical replay carries no research contribution credit.",
+    "revision": "26d76de52e1a9fbb57e7a71f85d1cfc6e3f38e06",
+    "sha256": "35ff14bdb2abe1ca2f72462a384b8074f521e2c04bfd96ebee7877d988ebdd14"
+  },
+  "source_digest": "35ff14bdb2abe1ca2f72462a384b8074f521e2c04bfd96ebee7877d988ebdd14",
+  "sources": {
+    "README.md": {
+      "sha256": "35ff14bdb2abe1ca2f72462a384b8074f521e2c04bfd96ebee7877d988ebdd14"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\n\ndef isRough13 (n : ℕ) : Prop :=\n  ∀ p : ℕ, p.Prime → p ∣ n → 13 ≤ p\n\ndef inResidueSet (n : ℕ) : Prop :=\n  n ^ 24 % 2310 = 1 ∨\n    n ^ 24 % 2310 = 421 ∨\n      n ^ 24 % 2310 = 631 ∨\n        n ^ 24 % 2310 = 841\n\ndef detlefsFourResidueClaim : Prop :=\n  ∀ n : ℕ, 0 < n → (isRough13 n ↔ inResidueSet n)\n\ndef wishpool_target_prop : Prop := ¬ detlefsFourResidueClaim\n",
+    "state": "preparing",
+    "target_digest": "4cc7b2cf9a93c4fcbf9809fe29c2ae9c3fe0a2612b03d71bddb8dfe723c635e0"
+  },
+  "target_id": "detlefs-counterexample"
+}
