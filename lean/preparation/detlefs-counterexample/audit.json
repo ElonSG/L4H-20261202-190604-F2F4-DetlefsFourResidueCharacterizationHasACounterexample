@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one fail natural primality. For n = 1 no p qualifies. At n = 13 the prime divisor p = 13 attains the bound.",
+      "clause": "roughness",
+      "conclusion": "The conclusion at each qualifying divisor is 13 ≤ p, with exactly the inclusive bound supplied by the source.",
+      "definitions": "The conjunction of natural primality and divisibility in the source is the pair of antecedents p.Prime and p ∣ n in the implication chain.",
+      "dependencies": "Mathlib.Data.Nat.Prime.Basic supplies Nat.Prime under the pinned Mathlib revision. Divisibility and order are the natural-number relations.",
+      "hypotheses": "Both antecedents must hold before imposing the lower bound. Positivity applies to n at the outer quantifier. The predicate permits composite n.",
+      "nonvacuity": "At n = 13 both inner premises hold for p = 13. At n = 2 they hold for p = 2 and the lower bound fails.",
+      "quantifiers": "For each fixed admissible n, the left predicate ranges over every natural p. The quantifier on p sits inside the quantifier on n.",
+      "scope_and_credit": "This is the 13-rough side of Detlefs’s proposed characterization. The target connects it to the residue predicate through a separate biconditional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All four remainders are in the canonical interval from 0 through 2309. Remainder zero fails every disjunct, and n = 1 gives remainder 1.",
+      "clause": "residues",
+      "conclusion": "Exactly the remainders 1, 421, 631 and 841 satisfy the disjunction. A value with remainder 1681 fails every disjunct.",
+      "definitions": "Natural power followed by natural remainder gives n ^ 24 % 2310. The disjunction of exact equalities encodes membership in the displayed set.",
+      "dependencies": "The definition uses natural exponentiation, remainder and equality and the propositional connective Or under the pinned Lean profile.",
+      "hypotheses": "The residue predicate adds no antecedent. The source evaluates it under positivity of n, with no preliminary coprimality requirement.",
+      "nonvacuity": "The predicate holds at n = 1 and n = 13, with remainders 1 and 841. It fails at the positive value 17, whose remainder is 1681.",
+      "quantifiers": "Evaluate the four disjuncts on the same n used by the left predicate. The exponent, modulus and allowed remainders are fixed throughout.",
+      "scope_and_credit": "The four values reproduce Detlefs’s OEIS A008365 comment. The source credits Rodríguez for the witness whose remainder falls outside that list.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity guard excludes zero and admits one. Both sides hold at one, and the prime bound remains inclusive at 13.",
+      "clause": "quantified-equivalence",
+      "conclusion": "The source’s 当且仅当 retains both directions, from roughness to membership and from membership to roughness.",
+      "definitions": "The source’s positive integers have their natural representatives. The two local predicates are linked by Lean’s biconditional.",
+      "dependencies": "The claim depends on the two local predicates, natural strict order, the universal quantifier and Iff. The definition assumes no proof of the biconditional.",
+      "hypotheses": "Positivity is the sole outer hypothesis. Primality and divisibility are antecedents local to the roughness predicate.",
+      "nonvacuity": "At n = 13 the roughness test has a qualifying prime and both sides hold. At n = 17 positivity and roughness hold while residue membership fails.",
+      "quantifiers": "Lean first chooses arbitrary n : ℕ and then takes a proof of 0 < n. Both sides concern that n. Each candidate prime divisor is bound on the left side.",
+      "scope_and_credit": "The universal claim presents Detlefs’s full characterization. Rodríguez’s counterexample to the forward implication suffices to refute that characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The biconditional holds at 1. It fails at 17, and the positivity guard makes values at zero irrelevant to the assertion.",
+      "clause": "negation",
+      "conclusion": "The target asserts the requested negation of the whole universal biconditional. One admissible disagreement makes the universal claim impossible.",
+      "definitions": "wishpool_target_prop is a closed Prop defined as ¬ detlefsFourResidueClaim. Applying the negation to a proof of that claim would yield False.",
+      "dependencies": "The target uses ordinary Lean negation and a local claim definition. The frozen Trureturing result is separately credited prior evidence.",
+      "hypotheses": "The target has no hypotheses of its own. The contradiction proof specializes an assumed universal claim at 17 using a proof of 0 < 17.",
+      "nonvacuity": "The contradiction uses the actual instance 17, whose only prime divisor is 17 and whose remainder fails all four equalities.",
+      "quantifiers": "The negation has the entire guarded universal ∀ n in its scope, including the universal over prime divisors nested in the left predicate.",
+      "scope_and_credit": "A proof of the fixed target replays the known refutation. The proposition itself leaves the choice of witness and method open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One is the smallest element of the positive domain. Zero is excluded by the guard. Prime divisor 13 at n = 13 is the equality case of the prime bound.",
+      "clause": "boundaries",
+      "conclusion": "The roughness predicate holds vacuously at one and the first equality disjunct holds there, giving the boundary behavior stated in the README.",
+      "definitions": "The sole natural divisor of 1 is 1, and 1 fails natural primality. Natural arithmetic gives 1 ^ 24 % 2310 = 1.",
+      "dependencies": "The boundary behavior follows from the natural divisors of one, natural primality and remainder arithmetic in the pinned profile.",
+      "hypotheses": "Specializing to one only needs 0 < 1. The roughness implication requires its conclusion only for a prime divisor of one.",
+      "nonvacuity": "The domain is inhabited by one and thirteen. At thirteen the inner premises genuinely hold for p = 13, so the inner implication is exercised beyond the empty-divisor case.",
+      "quantifiers": "The outer quantifier includes n = 1. Its left predicate still considers all natural p in that instance, with the same antecedents.",
+      "scope_and_credit": "The boundary sentence in Definitions and assumptions describes a consequence of the predicates when evaluated at one. The target preserves that behavior.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard excludes zero and accepts one. Negative integers have no representative in this natural domain.",
+      "clause": "positive-domain",
+      "conclusion": "The universal and its negation cover exactly the positive integers described in the source, using their unique natural representatives.",
+      "definitions": "The usual identification of positive integers with positive naturals preserves primality, divisibility, powers and nonnegative remainders for the operations in this statement.",
+      "dependencies": "The domain uses Nat and its strict order. The interpretation of operations in the two predicates is their ordinary natural-number interpretation.",
+      "hypotheses": "The only domain condition is positivity of n. The source restricts p to the naturals and tests primality and divisibility within the left predicate.",
+      "nonvacuity": "The guard holds at 1, 13 and 17 independently of the biconditional’s truth at those values.",
+      "quantifiers": "The outer quantifier ranges over all natural representatives of positive integers through the guard 0 < n. The natural p quantifier remains inside that scope.",
+      "scope_and_credit": "The README’s opening uses 正整数 and its assumptions use 正自然数. Both designate the same positive values in this setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero cannot qualify. The sides agree at one and disagree at seventeen. The request concerns existence and imposes no witness minimality condition.",
+      "clause": "witness-question",
+      "conclusion": "The specified Lean negation expresses the refutation asked for in the opening question. The disagreement at 17 proves it via the forward direction.",
+      "definitions": "A witness is a positive value at which the two predicates disagree. From an explicit witness one obtains the requested negation directly. Classical logic recovers existence from denial of the universal.",
+      "dependencies": "The witness proof uses Nat.Prime.eq_one_or_self_of_dvd, residue computation and Iff.mp. Classical quantifier duality is used only to explain the converse from negation to existence.",
+      "hypotheses": "A witness must meet the positivity guard and contradict the biconditional at that one value. The source supplies 17 as a known example and the target leaves the witness unrestricted.",
+      "nonvacuity": "Trial division by 2 and 3 establishes primality of 17. Its only prime divisor is 17 ≥ 13, and 17 ^ 24 % 2310 = 1681 is outside the four-element set.",
+      "quantifiers": "The opening asks for some positive n where the biconditional fails. Its witness reading is ∃ n : ℕ, 0 < n ∧ ¬ (isRough13 n ↔ inResidueSet n).",
+      "scope_and_credit": "The source credits Eiver Rodríguez for the witness and the frozen Trureturing result verifies the refutation. A replay earns no research contribution credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b59d94f8fb12a02fc46d03ee716faed6bed3dd600b10753d279f9ed6ceb05041",
+  "repository": "lean4human/L4H-20261202-190604-F2F4-DetlefsFourResidueCharacterizationHasACounterexample",
+  "reviewer_operation": "lean4human-sshx-f5afa4bf-3c18-4832-bbf5-6f791196e296",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the complete README.md at 26d76de52e1a9fbb57e7a71f85d1cfc6e3f38e06, the source commit recorded by the checkout’s origin/main and an ancestor of candidate 7be1a6533d360799d25afed3688977828834ed29. The exact candidate retains the same README bytes. The opening pilot statement supplies both predicates and asks for denial of the entire universal characterization. Source or original work reports the known counterexample at 17. Definitions and assumptions gives the natural domains, primality and divisibility, inclusive lower bound, and the case at one. The linked portal text repeats those sections. The remaining template guidance and the separate historical example describe repository procedure and add no condition to this target. I checked the exact source excerpt and exact Lean fragment for each of the seven rows and found no omitted mathematical clause.\n\nThe target places a guard 0 < n on all natural n. For each admissible n, its left side universally quantifies over natural p and requires 13 ≤ p under primality and divisibility. Its right side computes the twenty-fourth power modulo 2310 and tests membership in exactly four residues. The biconditional preserves both directions. The target places negation outside the entire guarded universal, as the source expressly directs. An explicit witness implies this negation and classical quantifier duality recovers the witness reading. Both English and Simplified Chinese readings preserve this scope and the stated behavior at one.\n\nAt n = 1 neither primality nor divisibility selects a prime divisor and the modular result is 1. At n = 13 the prime divisor 13 attains equality and the residue is 841. At n = 17 trial division shows primality, so every prime divisor of 17 is 17 ≥ 13. The remainder is 1681. For a second computation, 17^24 is 1 modulo 210 and 9 modulo 11. These congruences give 1681 in the canonical range. Positivity permits specialization at 17, and the forward implication would force one of four false equalities. This yields a known result with a finite proof, so written-result agrees with the frozen source despite the opening question form.\n\nThe candidate target, the source-linked portal Target.lean and the proposal’s embedded Lean are byte-identical, including the final newline. The target SHA-256 is 4cc7b2cf9a93c4fcbf9809fe29c2ae9c3fe0a2612b03d71bddb8dfe723c635e0. The sole import is Mathlib.Data.Nat.Prime.Basic. I elaborated the exact target and checked a separate witness proof against the exact target under Lean 4.35.0 and the pinned Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679, with local package revisions matched to the candidate manifest. Lean reported propext for the proposition. The target introduces no axiom and contains no proof hole.\n\nThe pinned README credits Gary Detlefs for the 2011 conjecture and Eiver Rodríguez for the recorded counterexample at 17. The Trureturing citation at 8a24ea4e79de962725aab9d9b49cc605fcc211d8 reproduces Detlefs’s December 30, 2011 comment in OEIS A008365 and names N. J. A. Sloane as the entry author. I opened the Trureturing Lean module and frozen declaration index at that same revision. Its theorem D5/S0/Certificates/DetlefsRoughResidueCharacterizationRefutation.result proves the same full negation via 17, using identical predicate and claim bodies. The exact September 15, 2026 date for Rodríguez’s entry is stated in the proposal and was unavailable for direct confirmation because this checkout could not resolve oeis.org. The attribution of the witness to Rodríguez is explicit in the pinned source. The target makes no priority or research credit claim. Its scope is the original four-residue refutation.\n\nThe original proposal bytes have SHA-256 b59d94f8fb12a02fc46d03ee716faed6bed3dd600b10753d279f9ed6ceb05041. The exact proposal producer_operation and review_scope.preparer both identify lean4human-maintainer-reclassification-13bea4ab-f821-4fa0-83ad-3b07ad9b2b02. The reviewer and correspondence reviewer both identify this independent operation.",
+  "source_digest": "35ff14bdb2abe1ca2f72462a384b8074f521e2c04bfd96ebee7877d988ebdd14",
+  "target_id": "detlefs-counterexample"
+}
