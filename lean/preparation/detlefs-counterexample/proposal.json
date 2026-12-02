@@ -80,7 +80,7 @@
     "dependencies": "Mathlib.Data.Nat.Prime.Basic from the pinned Mathlib profile supplies natural primality and natural arithmetic. The proposition has no Trureturing imports. The known disproof is credited as prior evidence.",
     "domains": "First quantify over each natural n with 0 < n. The roughness test then quantifies over every natural p and imposes the lower bound 13 on p only when p is prime and divides n.",
     "nonvacuity": "The outer positivity assumption holds at n = 1 and n = 13. The prime-divisor test applies, for example, to p = 13 at n = 13. Neither premise contains a residue condition.",
-    "preparer": "lean4human-sshx-8eaaacc7-742a-45a9-8917-11b712cd6384",
+    "preparer": "lean4human-maintainer-reclassification-13bea4ab-f821-4fa0-83ad-3b07ad9b2b02",
     "reviewer": "lean4human-sshx-f5afa4bf-3c18-4832-bbf5-6f791196e296",
     "source_sha256": "35ff14bdb2abe1ca2f72462a384b8074f521e2c04bfd96ebee7877d988ebdd14",
     "target_digest": "4cc7b2cf9a93c4fcbf9809fe29c2ae9c3fe0a2612b03d71bddb8dfe723c635e0"
