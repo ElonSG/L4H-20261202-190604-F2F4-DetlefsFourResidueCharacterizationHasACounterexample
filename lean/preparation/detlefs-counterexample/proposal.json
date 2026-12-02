@@ -47,8 +47,8 @@
     "lean_toolchain": "leanprover/lean4:v4.35.0",
     "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
   },
-  "kind": "open-question",
-  "producer_operation": "lean4human-sshx-8eaaacc7-742a-45a9-8917-11b712cd6384",
+  "kind": "written-result",
+  "producer_operation": "lean4human-maintainer-reclassification-13bea4ab-f821-4fa0-83ad-3b07ad9b2b02",
   "reading": {
     "en": {
       "contribution": "A checked affirmative answer replays the frozen refutation and exercises the positive proof submission path.",
@@ -73,15 +73,15 @@
       "correspondence": "The README defines the original universal biconditional, gives its domain and residue set, and asks whether the whole proposition is false. The Lean target negates the entire original proposition.",
       "definitions": "isRough13 requires that every natural prime divisor be at least 13. inResidueSet uses the natural remainder after division by 2310 and an explicit disjunction over the four listed values.",
       "hypotheses": "The only outer hypothesis is 0 < n. Primality and divisibility condition the inner prime-divisor test.",
-      "reviewer": "lean4human-sshx-09ffbf65-1e42-461e-a51d-83bc5634973e",
-      "scope": "The root README's Original statement asks for a counterexample and calls for a proof of the negation of the entire universal equivalence. Source or original work records the known witness n = 17. A proof of the frozen target answers the exercise affirmatively and replays a known result with no new mathematical credit.",
+      "reviewer": "lean4human-sshx-f5afa4bf-3c18-4832-bbf5-6f791196e296",
+      "scope": "The original statement asks for a counterexample and the frozen source supplies the known witness 17. The target replays that stated result. A successful proof verifies the fixed claim for this repository and carries the original attribution.",
       "source_statement": "Is there a positive integer n for which this equivalence fails? Every prime divisor of n is at least 13 if and only if n to the 24th power modulo 2310 belongs to {1, 421, 631, 841}."
     },
     "dependencies": "Mathlib.Data.Nat.Prime.Basic from the pinned Mathlib profile supplies natural primality and natural arithmetic. The proposition has no Trureturing imports. The known disproof is credited as prior evidence.",
     "domains": "First quantify over each natural n with 0 < n. The roughness test then quantifies over every natural p and imposes the lower bound 13 on p only when p is prime and divides n.",
     "nonvacuity": "The outer positivity assumption holds at n = 1 and n = 13. The prime-divisor test applies, for example, to p = 13 at n = 13. Neither premise contains a residue condition.",
     "preparer": "lean4human-sshx-8eaaacc7-742a-45a9-8917-11b712cd6384",
-    "reviewer": "lean4human-sshx-09ffbf65-1e42-461e-a51d-83bc5634973e",
+    "reviewer": "lean4human-sshx-f5afa4bf-3c18-4832-bbf5-6f791196e296",
     "source_sha256": "35ff14bdb2abe1ca2f72462a384b8074f521e2c04bfd96ebee7877d988ebdd14",
     "target_digest": "4cc7b2cf9a93c4fcbf9809fe29c2ae9c3fe0a2612b03d71bddb8dfe723c635e0"
   },
